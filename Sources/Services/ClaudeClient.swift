@@ -67,7 +67,7 @@ struct ClaudeClient {
         return lines.joined(separator: "\n")
     }
 
-    private func parseCoaching(_ text: String, analysis: VocalAnalysis) -> CoachingResult {
+    func parseCoaching(_ text: String, analysis: VocalAnalysis) -> CoachingResult {
         let cleaned = text
             .trimmingCharacters(in: .whitespacesAndNewlines)
             .replacingOccurrences(of: "```json", with: "")

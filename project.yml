@@ -31,6 +31,18 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         ENABLE_PREVIEWS: "YES"
 
+  SingCoachTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/SingCoachTests
+    dependencies:
+      - target: SingCoach
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gerardrecinto.singcoach.tests
+        GENERATE_INFOPLIST_FILE: YES
+
 schemes:
   SingCoach:
     build:
@@ -38,5 +50,8 @@ schemes:
         SingCoach: all
     run:
       config: Debug
+    test:
+      targets:
+        - SingCoachTests
     archive:
       config: Release
